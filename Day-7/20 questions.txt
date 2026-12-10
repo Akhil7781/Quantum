@@ -1,0 +1,22 @@
+| No. | Question | Qubits |
+|---|---|---|
+| 1 | Transfer the inverse of a computational-basis value to a second qubit using CNOT and X. | 2 |
+| 2 | Create an entangled state where both qubits always match, with a negative relative phase. | 2 |
+| 3 | Calculate the XNOR of two input qubits using a third qubit. | 3 |
+| 4 | Implement a NAND operation using a Toffoli gate and an ancilla qubit. | 3 |
+| 5 | Implement a NOR operation using quantum gates. | 3 |
+| 6 | Demonstrate phase kickback using a controlled-T gate. | 2 |
+| 7 | Flip the sign of only the \|10⟩ amplitude in an equal superposition using CZ and X. | 2 |
+| 8 | Apply a controlled-SWAP with the control in superposition and observe the entanglement. | 3 |
+| 9 | Show that a controlled-SWAP has no effect on identical target states, even when the control is 1. | 3 |
+| 10 | Move a qubit state from the first qubit to the third using only CNOT gates. | 3 |
+| 11 | Flip two target qubits only when the control qubit is 0. | 3 |
+| 12 | Create a four-qubit GHZ state where all qubits give the same result. | 4 |
+| 13 | Prepare a state with two fixed qubits and one qubit in superposition. | 3 |
+| 14 | Create two anti-correlated qubits and one independent qubit in superposition. | 3 |
+| 15 | Construct a CNOT operation using only Hadamard and CZ gates. | 2 |
+| 16 | Find the majority value of three input qubits using an ancilla. | 4 |
+| 17 | Use CNOT and Hadamard gates to return a Bell state to \|00⟩. | 2 |
+| 18 | Prepare a four-qubit superposition containing only \|0101⟩ and \|1010⟩. | 4 |
+| 19 | Check whether two pairs of qubits have the same parity. | 4 |
+| 20 | Create an entangled state with an imaginary relative phase using a controlled-Y gate. | 2 |
