@@ -1,0 +1,7 @@
+| Concept               |           Purpose          
+
+| Superposition         | Allows multiple computational states to be represented simultaneously. 
+| Entanglement          | Creates correlations between quantum registers. 
+| Quantum Fourier (QFT) | Helps extract periodicity information. 
+| Quantum Measurement   | Extracts information about the period. 
+| Modular Arithmetic    | Used to calculate the periodic function. 
