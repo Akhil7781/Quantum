@@ -1,0 +1,143 @@
+QAOA – QUANTUM APPROXIMATE OPTIMIZATION ALGORITHM
+
+1.  WHAT IS QAOA? QAOA stands for Quantum Approximate Optimization
+    Algorithm. It is a hybrid quantum-classical algorithm used to find
+    good solutions to combinatorial optimization problems.
+
+It combines: - A quantum computer to prepare and measure candidate
+solutions. - A classical computer to update circuit parameters and
+improve results.
+
+QAOA aims to find a high-quality solution. It does not guarantee that
+every run will find the global optimum.
+
+2.  WHERE CAN QAOA BE USED?
+
+-   Max-Cut and graph partitioning.
+-   Scheduling and resource allocation.
+-   Logistics and routing-related optimization.
+-   Selected network and portfolio optimization problems.
+
+3.  MAIN COMPONENTS Problem graph: Represents the problem using vertices
+    (nodes) and edges (connections). An edge may have a weight
+    representing its importance.
+
+Cost function: Assigns a score to each possible solution.
+
+Cost Hamiltonian: Represents the cost function mathematically so that a
+quantum circuit can encode solution quality into quantum-state phases.
+
+Mixer Hamiltonian: Helps the circuit explore different candidate
+solutions. A common mixer uses Pauli-X operations.
+
+Parameters: - Gamma (γ) controls the cost unitary. - Beta (β) controls
+the mixer unitary.
+
+Classical optimizer: Updates γ and β based on measured results to
+improve the expected objective value.
+
+4.  HOW QAOA WORKS
+5.  Define the optimization problem.
+6.  Represent it mathematically, for example as a weighted graph.
+7.  Build the cost function and Cost Hamiltonian.
+8.  Choose the number of QAOA layers, p.
+9.  Initialize qubits, commonly with Hadamard gates to create
+    superposition.
+10. Apply the cost unitary using γ.
+11. Apply the mixer unitary using β.
+12. Repeat the cost and mixer operations for p layers.
+13. Measure the qubits to obtain candidate bitstrings.
+14. Calculate the objective value of the measured candidates.
+15. Send the result to a classical optimizer.
+16. The optimizer updates γ and β, and the process repeats.
+17. Select the best candidate found.
+
+This creates a feedback loop between the quantum circuit and classical
+optimizer.
+
+5.  PRACTICAL EXAMPLE: FOUR-NODE WEIGHTED MAX-CUT Suppose a delivery
+    network has four locations: A, B, C, and D.
+
+Connections and weights: - A-B = 5 - A-C = 2 - A-D = 1 - B-C = 3 - C-D =
+4 - B-D = no connection (weight 0)
+
+Weighted adjacency matrix:
+
+       A  B  C  D
+
+A 0 5 2 1 B 5 0 3 0 C 2 3 0 4 D 1 0 4 0
+
+Goal: Divide the locations into two teams so that the total weight of
+connections crossing between the teams is as large as possible.
+
+Use binary values: 0 = Team 1 1 = Team 2
+
+Consider the bitstring 0101: A = 0 (Team 1) B = 1 (Team 2) C = 0
+(Team 1) D = 1 (Team 2)
+
+Calculate the crossing edge weights: - A-B crosses teams: add 5 - A-C is
+within Team 1: add 0 - A-D crosses teams: add 1 - B-C crosses teams: add
+3 - C-D crosses teams: add 4
+
+Total cut value = 5 + 1 + 3 + 4 = 13.
+
+There are 2^4 = 16 possible bitstrings for four nodes. QAOA explores
+candidate bitstrings and uses classical optimization to make
+high-scoring solutions more likely to be measured.
+
+For this graph, the partition {A, C} and {B, D} gives a maximum cut
+value of 13.
+
+6.  WHAT HAPPENS INSIDE THE CIRCUIT?
+
+-   Hadamard gates create a superposition of candidate bitstrings.
+-   The cost unitary encodes the problem’s cost into quantum-state
+    phases.
+-   The mixer unitary helps explore different candidate solutions.
+-   Measurement produces bitstrings that can be scored classically.
+-   The classical optimizer updates γ and β based on those scores.
+
+The circuit does not directly write the answer into the qubits. It
+creates a probability distribution over possible solutions. Repeated
+measurements and classical optimization help identify good candidates.
+
+7.  WHAT DOES p MEAN? p is the number of alternating cost and mixer
+    layers.
+
+-   p = 1: one cost layer and one mixer layer.
+-   p = 2: two alternating cost-and-mixer layers.
+-   Larger p: a deeper circuit with more parameters and potentially more
+    expressive search behaviour.
+
+Increasing p may improve solution quality, but it also increases circuit
+depth and can make optimization harder, especially on noisy hardware.
+
+8.  WHY IS QAOA USEFUL? Many real-world optimization problems involve a
+    large number of possible combinations. QAOA provides a way to
+    combine quantum circuit exploration with classical optimization.
+
+It does not guarantee a speedup over classical algorithms. Performance
+depends on the problem, circuit depth, optimizer, hardware noise, and
+the classical methods used for comparison.
+
+9.  IMPORTANT TERMS QAOA - Quantum Approximate Optimization Algorithm
+    Qubit - Basic unit of quantum information Graph - Collection of
+    vertices and edges Vertex - A node in a graph Edge - A connection
+    between two vertices Weight - Numerical value assigned to an edge
+    Max-Cut - Partitioning vertices to maximize crossing edge weight
+    Hamiltonian - Mathematical operator representing a quantity Cost
+    unitary- Quantum operation based on the cost Hamiltonian Mixer -
+    Operation that helps explore candidate solutions Gamma (γ) -
+    Cost-unitary parameter Beta (β) - Mixer-unitary parameter p - Number
+    of alternating QAOA layers Ansatz - A parameterized quantum circuit
+    Optimizer - Classical method used to update circuit parameters
+
+10. SUMMARY QAOA is a hybrid quantum-classical approach to optimization.
+    The problem is converted into a mathematical cost function and
+    Hamiltonian. A parameterized quantum circuit applies cost and mixer
+    operations. Measurement produces candidate solutions, and a
+    classical optimizer updates the parameters. This process repeats to
+    search for a high-quality solution.
+
+In the four-node weighted Max-Cut example, the partition {A, C} and {B,
+D} produces a cut value of 13.
